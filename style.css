@@ -94,3 +94,18 @@ h4{font-size:14px;font-weight:500;margin:12px 0 5px;color:var(--grey)}
 .name strong{font-size:15px}.name em,.entry small{font-size:12px}.loc b{font-size:12px}.chev{display:none}.spine{flex-basis:26px;line-height:26px;height:60px;font-size:11px}
 dialog{padding:21px;width:96vw}.spread h2{font-size:22px}#position{margin-top:16px;position:static;scroll-margin:14px}.close{margin:-10px -8px 0 0}.volumes button{min-height:40px}footer{font-size:12px}.hint{font-size:12px}}
 @media(max-width:355px){.by{display:none}.bar small{display:block}nav button{padding:6px}.entry{gap:6px}}
+
+.zone rect{fill:#f9f0dc;stroke:#e0c89b}
+.zone text{font-size:13px;fill:#73521a;font-weight:600}
+.zone[data-shelf],.source summary{cursor:pointer}
+.zone.sel rect{fill:var(--pine);stroke:var(--pine)}
+.zone.sel text{fill:white}
+.zone[data-shelf]:is(:focus,:hover) rect{fill:#ffce75}
+.zone[data-shelf]:is(:focus,:hover) text{fill:#16283a}
+.plan{margin:12px 0}
+.source{font-size:14px;color:var(--grey)}
+.abstract,.source p{overflow-wrap:anywhere;line-height:1.75}
+.links{row-gap:6px}
+#position .plan{max-height:51vh}
+@media(max-height:735px) and (min-width:741px){#guide,#position{position:static}}
+@media(max-width:740px){#position .plan{max-height:none}}
