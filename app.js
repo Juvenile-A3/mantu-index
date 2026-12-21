@@ -133,14 +133,14 @@ function openBook(w     ,c     ){
  d.scrollTop=0;locate(c)
  
 }
-const animage2016={2:13513399,3:13681660,4:13792644,6:14102686,7:14161848,8:14293632,9:14336993,10:14406284,11:14473415}
+const animage2016={2:1888653,3:1888654,4:1888655,6:1888657,7:1888658,8:1888659,9:1888660,10:1888661,11:1888662}
 function locate(c){
  const month=c.v.match(/^2016年(\d{1,2})月号$/)
- const rakuten=chosen.title==='アニメージュ'&&chosen.kind==='杂志'&&month&&animage2016[+month[1]]
+ const issuePage=chosen.title==='アニメージュ'&&chosen.kind==='杂志'&&month&&animage2016[+month[1]]
  activeCopy=c
  history.replaceState(null,'','#'+chosen.id+'-'+chosen.copies.indexOf(c))
  for(const b of document.querySelectorAll('[data-copy]'))b.setAttribute('aria-pressed',String(chosen.copies[Number(b.getAttribute('data-copy'))]===c))
- $('#position').innerHTML='<strong>'+esc(where(c))+'</strong><div class="selected">'+esc(c.lang)+' · '+esc(!c.v||chosen.kind==='杂志'?issueText(c.v,chosen.kind):vol(c.v))+'</div>'+(rakuten?'<a class="issueLink" target="_blank" rel="noreferrer" href="https://books.rakuten.co.jp/rb/'+rakuten+'/">楽天ブックス · 本期资料 ↗</a>':'')+elevation(c)+mapSVG(c.s)+'<p class="hint">按拍摄时的位置标注，无法反映实时借阅情况。</p>'
+ $('#position').innerHTML='<strong>'+esc(where(c))+'</strong><div class="selected">'+esc(c.lang)+' · '+esc(!c.v||chosen.kind==='杂志'?issueText(c.v,chosen.kind):vol(c.v))+'</div>'+(issuePage?'<a class="issueLink" target="_blank" rel="noreferrer" href="https://www.cdjapan.co.jp/product/NEOBK-'+issuePage+'">CDJapan · 本期资料 ↗</a>':'')+elevation(c)+mapSVG(c.s)+'<p class="hint">按拍摄时的位置标注，无法反映实时借阅情况。</p>'
  document.dispatchEvent(new CustomEvent('located',{detail:{w:chosen,c}}))
 }
 function dismiss(){for(const el of document.querySelectorAll('dialog[open]'))(el                     ).close()}
