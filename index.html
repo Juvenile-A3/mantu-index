@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫图索引 · 北京大学漫画图书馆</title>
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23006558' width='40' height='40' rx='9'/%3E%3Cpath fill='white' d='M8 9h5v22H8zm8 0h5v22h-5zm8 1 5-1 5 21-5 1z'/%3E%3C/svg%3E"></head>
+<body><header><div class="head"><div class="brand"><svg viewBox="0 0 44 42" width="44" aria-hidden="true"><path fill="#006454" d="M2 3h10v35H2zm13 0h10v35H15z"/><path d="M4 9h6M17 32h6M4 32h6" stroke="white" stroke-width="2"/><path fill="#ffaf33" d="m26 6 10-2 7 32-10 2z"/><path d="m29 12 6-1" stroke="#142941" stroke-width="2"/></svg>漫图索引</div><div class="by">北京大学漫画图书馆<span>志愿者整理</span></div><button id="about">使用说明</button></div></header>
+<main><section class="search"><form id="find"><svg viewBox="0 0 24 24" width="25" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" id="q" placeholder="书名、作者、卷期或架号" aria-label="检索馆藏" autocomplete="off"><button>搜索</button></form>
+<div id="filters"></div><div id="active"></div></section>
+<div class="columns"><section id="results"><div class="bar"><h1 id="count" aria-live="polite">正在加载馆藏…</h1><select id="sort" aria-label="排序"><option value="default">综合排序</option><option value="shelf">按架号</option><option value="title">按书名</option><option value="year">年代由近到远</option><option value="volume">馆藏数量</option></select><button class="mobile" id="browse">馆内图</button></div>
+<div id="list"></div><div id="paging"></div></section>
+<aside id="guide"></aside></div>
+<footer id="footer"></footer></main>
+<dialog id="detail"></dialog><dialog id="other"></dialog>
+<script src="catalog.js"></script><script src="app.js"></script></body></html>
