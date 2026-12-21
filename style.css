@@ -12,8 +12,13 @@ header{background:white;border-bottom:1px solid var(--line)}
 .head{height:79px;gap:23px}
 .brand{font-size:26px;letter-spacing:.04em;font-weight:900;gap:12px;white-space:nowrap}
 .by{gap:13px;padding-left:22px;border-left:1px solid var(--line);color:#385368;font-weight:500}
-.by span{font-size:12px;color:var(--grey)}
+.by{font-size:13px;white-space:nowrap}
 #about{margin-left:auto;font-size:14px;color:var(--pine);font-weight:bold}
+#github{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;min-width:36px;min-height:40px;text-decoration:none;border-radius:7px;color:var(--ink);white-space:nowrap}
+#github:hover{color:var(--pine);background:var(--mint)}
+#about{white-space:nowrap}
+@media(max-width:840px){#github span{display:none}}
+@media(max-width:390px){.head{gap:6px!important}.by{white-space:nowrap}}
 .search{padding:28px 0 0}
 #find{border:2px solid var(--pine);background:white;padding:6px 7px 6px 20px;border-radius:12px;gap:15px;color:var(--pine)}
 #find input{min-width:0;flex:1;border:0;outline:0;background:white;padding:8px 0;font-size:18px;color:var(--ink)}
@@ -86,14 +91,14 @@ h4{font-size:14px;font-weight:500;margin:12px 0 5px;color:var(--grey)}
 #other{max-width:515px}
 @media(max-width:970px){.columns{grid-template-columns:minmax(0,1fr) 38%;gap:15px}.entry{padding:14px;gap:10px}#guide{padding:15px}.head,main{padding:0 17px}}
 @media(max-width:740px){.columns,.spread{display:block}.mobile{display:inline-block;color:var(--pine);background:var(--mint);font-size:13px;font-weight:bold}#guide{display:none}
-.head{height:61px;gap:12px}.head,main{padding:0 13px}.brand{font-size:20px;gap:6px}.brand svg{width:31px}.by{font-size:11px;border:0;padding:0}.by span{display:none}#about{font-size:12px;padding:5px 0}
+.head{height:61px;gap:12px}.head,main{padding:0 13px}.brand{font-size:clamp(14px,4.35vw,20px);letter-spacing:.02em;gap:6px}.brand svg{width:clamp(24px,7vw,31px)}.by{display:none}#about{font-size:12px;padding:5px 0}
 .search{padding:16px 0 0}#find{padding:4px 5px 4px 10px;gap:7px}#find svg{width:20px}#find input{font-size:16px}#find button{padding:8px 15px}
 #filters{margin:10px 0 14px;gap:8px}nav{width:100%;justify-content:space-between;gap:0}nav button{padding:6px 9px;font-size:14px}
 #filters>div{width:100%;gap:5px}select{font-size:12px;padding:6px 3px;max-width:108px}#filters select{flex:1;min-width:70px}
 .bar{padding:11px 12px}.bar h1{font-size:16px}.bar small{font-size:12px;margin-left:3px}.bar select{margin-left:auto;margin-right:7px}.entry{padding:12px;min-height:91px}
 .name strong{font-size:15px}.name em,.entry small{font-size:12px}.loc b{font-size:12px}.chev{display:none}.spine{flex-basis:26px;line-height:26px;height:60px;font-size:11px}
 dialog{padding:21px;width:96vw}.spread h2{font-size:22px}#position{margin-top:16px;position:static;scroll-margin:14px}.close{margin:-10px -8px 0 0}.volumes button{min-height:40px}footer{font-size:12px}.hint{font-size:12px}}
-@media(max-width:355px){.by{display:none}.bar small{display:block}nav button{padding:6px}.entry{gap:6px}}
+@media(max-width:359px){.by{display:none}.bar small{display:block}nav button{padding:6px}.entry{gap:6px}}
 
 .zone rect{fill:#f9f0dc;stroke:#e0c89b}
 .zone text{font-size:13px;fill:#73521a;font-weight:600}

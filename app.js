@@ -1,5 +1,5 @@
                                                                                            
-                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                              
 const $=(s       )=>document.querySelector(s)       
 const esc=(s    )=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
 const data=(window       ).LIB, all       =data.books
@@ -9,7 +9,7 @@ const series=Object.fromEntries(all.map(w=>[w.id,w]))
 const txt=(w     )=>[w.title,w.zh,w.author,...w.aliases,w.id].map(simplify).join(' ')
 const index=new Map(all.map(w=>[w,txt(w)]))
 const side=(x       )=>x<33?'左侧':x>66?'右侧':'中部'
-const zones={'展示架':'靠近 C 区','杂志柜':'D 区左侧','蓝箱旁纸箱':'后排 · 蓝箱左侧','蓝箱':'后排 · 两处纸箱之间','纸箱':'后排 · 蓝箱右侧','玻璃柜旁书堆':'沿后排玻璃柜','窗边纸箱':'后排 · 靠窗一端'}
+const zones={'展示架':'靠近 C 区','杂志柜':'D 区左侧','蓝箱旁纸箱':'后排 · 蓝箱左侧','蓝箱':'后排 · 两处纸箱之间','蓝箱旁杂志箱':'后排 · 蓝箱右侧（估计）','玻璃柜旁书堆':'沿后排玻璃柜','J柜前纸箱':'J 区前方（估计）'}
 const where=(c     )=>c.l?c.s+' · 第 '+c.l+' 层'+(c.x>=0?' · '+side(c.x):''):c.s+(zones[c.s]?' · '+zones[c.s]:' · 具体位置待核')
 const issueText=(v       ,kind       )=>!v?(kind==='杂志'?'期号待核对':'卷号待核对'):v==='单'?'单册':/^\d+$/.test(v)&&kind==='杂志'?'第 '+v+' 期':v
 const vol=(v       )=>v==='单'?'单册':!v?'卷期待核':/^\d+$/.test(v)?'第 '+v+' 卷':v
@@ -28,7 +28,7 @@ const tags=[...new Set(all.flatMap(w=>w.tags))].sort()
 const years=[...new Set(all.map(w=>w.year).filter(y=>/^\d{4}$/.test(y)).map(y=>y.slice(0,3)+'0'))].sort().reverse()
 const codes=[...new Set(all.flatMap(w=>w.copies.map(c=>c.s)))].sort()
 function filters(){
- $('#filters').innerHTML='<nav>'+['','漫画','轻小说','杂志','画集','其他'].map(t=>'<button data-kind="'+t+'" aria-pressed="'+(ui.kind===t)+'">'+(t||'全部')+'</button>').join('')+'</nav><div>'+options('tag',ui.tag?'再选题材':'全部题材',tags.filter(t=>!ui.tag.split('|').includes(t)))+options('lang','实物语言',['中文','日文','待核'])+options('year','作品年代',years)+options('shelf','全部书架',codes)+(/^[A-O]\d$/.test(ui.shelf)?options('layer','全部层位',['1','2','3','4','5','6','7','8']):'')+'</div>'
+ $('#filters').innerHTML='<nav>'+['','漫画','轻小说','杂志','画集','其他'].map(t=>'<button data-kind="'+t+'" aria-pressed="'+(ui.kind===t)+'">'+(t||'全部')+'</button>').join('')+'</nav><div>'+options('tag',ui.tag?'再选题材':'全部题材',tags.filter(t=>!ui.tag.split('|').includes(t)))+options('lang','实物语言',['中文','日文','韩文','待核'])+options('year','作品年代',years)+options('shelf','全部书架',codes)+(/^[A-O]\d$/.test(ui.shelf)?options('layer','全部层位',['1','2','3','4','5','6','7','8']):'')+'</div>'
  $('#active').innerHTML=ui.tag.split('|').filter(Boolean).map(t=>'<button data-untag="'+esc(t)+'">'+esc(t)+' ×</button>').join('')+(Object.entries(ui).some(([k,v])=>k!=='page'&&v)||$('#q').value?'<button data-reset>清除检索条件 ×</button>':'')
 }
 function mapSVG(pick=''){
@@ -50,7 +50,7 @@ function mapSVG(pick=''){
    for(let j=0;j<2;j++)s+=block('JKLMNO'[i]+(2-j),297+j*37,y,34)
  }
  s+='<text transform="translate(380 270) rotate(90)">窗　边</text>'
- s+=block('蓝箱旁纸箱',13,396,86,32)+block('蓝箱',103,396,48,32)+block('纸箱',155,396,48,32)+block('玻璃柜旁书堆',207,396,103,32)+block('窗边纸箱',314,396,73,32)
+ s+=block('蓝箱旁纸箱',13,396,86,32)+block('蓝箱',103,396,48,32)+block('蓝箱旁杂志箱',155,396,100,32)+block('玻璃柜旁书堆',259,396,128,32)+block('J柜前纸箱',290,130,84,32)
  return s+'<text x="200" y="441">玻 璃 柜</text></svg>'
 }
 function guide(){
@@ -116,8 +116,8 @@ function modal(body){
 function openBook(w     ,c     ){
  chosen=w;activeCopy=c
  const sources=[['bgm','Bangumi',w.bgm,'https://bgm.tv/subject/'],['zh','中文维基百科',w.wikiZh,'https://zh.wikipedia.org/?curid='],['ja','日文维基百科',w.wikiJa,'https://ja.wikipedia.org/?curid=']]
- const mangal=w.title==='さのばびっちパワード'&&w.author==='みたにひつじ'&&w.kind==='漫画'?'<a target="_blank" rel="noreferrer" href="https://mangal-db.com/manga/sanobabitchi-powerd">MANGAL ↗</a>':''
- const links=mangal+sources.filter(([,,id])=>Number.isInteger(id)&&Number(id)>0).map(([k,name,id,url])=>'<a target="_blank" rel="noreferrer" href="'+url+id+'">'+(k===w.summarySource?'简介来源 · ':'')+name+' ↗</a>').join('')
+ sources.push(['ota','おたくま経済新聞',w.otakuma?w.otakuma+'.html':'','https://otakuma.net/archives/'],['ml','MANGAL',w.mangal,'https://mangal-db.com/manga/'],['mp','マンガペディア',w.pedia,'https://mangapedia.com/'])
+ const links=sources.filter(([k,,id])=>k==='ml'||k==='mp'||k==='ota'?typeof id==='string'&&!!id:Number.isInteger(id)&&Number(id)>0).map(([k,name,id,url])=>'<a target="_blank" rel="noreferrer" href="'+esc(String(url)+id)+'">'+(k===w.summarySource?'简介来源 · ':'')+name+' ↗</a>').join('')
  const translated=w.summaryOriginal&&w.summary!==w.summaryOriginal
  const intro=w.summary?'<p class="abstract">'+esc(w.summary)+'</p>'+(translated?'<details class="source"><summary>日文机译 · 查看原文摘录</summary><p lang="ja">'+esc(w.summaryOriginal)+'</p></details>':w.summaryOriginal?'<small>日文原文摘录</small>':'<small>中文摘录 · 已转简体</small>'):'<p class="hint">暂无可核对的简介。</p>'
  const groups=new Map()
@@ -166,7 +166,7 @@ $('#find').onsubmit=e=>{e.preventDefault();ui.page=1;render();$('#q').blur()}
 let timer
 $('#q').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{ui.page=1;render()},160)}
 $('#browse').onclick=()=>modal(guide())
-$('#about').onclick=()=>modal('<h2>怎么找书</h2><p>按中日文书名、作者或架号搜索，用空格分隔卷号。例如「灌篮高手 5」。选择一本书，再点卷号查看具体架位。卷号按摆放顺序显示，重复数字可能是复本。</p><p>地图按拍摄时的相对位置绘制。面向标牌，从上往下数层。黄色区域表示大致位置。未确认卷号不代表缺藏。</p><p>本索引由志愿者整理。部分书名翻译、题材和年代经模型辅助整理，年份仅作作品年代参考。</p><p>简介只选用已匹配条目的摘录，可能经过繁简转换、节选或日文机译。详情中的来源链接可查看原条目及贡献者。未找到可靠来源的简介留空。</p><p>条目资料见 <a href="https://bgm.tv/about/copyright" target="_blank" rel="noreferrer">Bangumi 版权说明</a>。维基百科贡献者提供的文本及其译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> 共享。</p>')
+$('#about').onclick=()=>modal('<h2>怎么找书</h2><p>按中日文书名、作者或架号搜索，用空格分隔卷号。例如「灌篮高手 5」。选择一本书，再点卷号查看具体架位。卷号按摆放顺序显示，重复数字可能是复本。</p><p>地图按拍摄时的相对位置绘制。面向标牌，从上往下数层。黄色区域表示大致位置。未确认卷号不代表缺藏。</p><p>本索引由志愿者整理。部分书名翻译、题材和年代经模型辅助整理，年份仅作作品年代参考。</p><p>简介只选用已匹配条目的摘录，可能经过繁简转换、节选或日文机译。详情页提供匹配的 Bangumi、维基百科、MANGAL 和マンガペディア作品链接，标有「简介来源」的链接可查看原文。未找到可靠来源的简介留空。</p><p>条目资料见 <a href="https://bgm.tv/about/copyright" target="_blank" rel="noreferrer">Bangumi 版权说明</a>。维基百科贡献者提供的文本及其译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> 共享。</p>')
 render()
 const [startBook,startIndex]=location.hash.slice(1).split('-')
 const initial=Object.hasOwn(series,startBook)?series[startBook]:undefined
