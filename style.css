@@ -14,10 +14,9 @@ header{background:white;border-bottom:1px solid var(--line)}
 .by{gap:13px;padding-left:22px;border-left:1px solid var(--line);color:#385368;font-weight:500}
 .by{font-size:13px;white-space:nowrap}
 #about{margin-left:auto;font-size:14px;color:var(--pine);font-weight:bold}
-#github{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;min-width:36px;min-height:40px;text-decoration:none;border-radius:7px;color:var(--ink);white-space:nowrap}
+#github{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:40px;border-radius:7px;color:var(--ink)}
 #github:hover{color:var(--pine);background:var(--mint)}
 #about{white-space:nowrap}
-@media(max-width:840px){#github span{display:none}}
 @media(max-width:390px){.head{gap:6px!important}.by{white-space:nowrap}}
 .search{padding:28px 0 0}
 #find{border:2px solid var(--pine);background:white;padding:6px 7px 6px 20px;border-radius:12px;gap:15px;color:var(--pine)}
